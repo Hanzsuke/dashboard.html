@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Dashboard</h2>
+
+<a href="chat.html">Chat</a><br>
+<a href="calendar.html">Calendar</a><br>
+
+<button onclick="logout()">Logout</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const supabase = window.supabase.createClient(
+"https://tfrhkrftumiwbbqkkja.supabase.co",
+"sb_publishable_joFw-EenVxPzHFTcErbE7Q_FiREO68S"
+);
+
+async function logout(){
+
+await supabase.auth.signOut();
+
+location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>
